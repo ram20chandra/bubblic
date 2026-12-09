@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <!-- bump version on every change, otherwise forms keep the cached css/js -->
+  <control namespace="Impleo" constructor="InformationBanner" version="2.6.0" display-name-key="Information Banner" description-key="Coloured guidance / note banner for form sections" control-type="standard">
+
+    <!-- host column, never read or written. only here so the control can be put on a field -->
+    <type-group name="anyField">
+      <type>SingleLine.Text</type>
+      <type>SingleLine.TextArea</type>
+      <type>Multiple</type>
+      <type>Whole.None</type>
+      <type>TwoOptions</type>
+      <type>DateAndTime.DateOnly</type>
+      <type>DateAndTime.DateAndTime</type>
+      <type>Decimal</type>
+      <type>FP</type>
+      <type>Currency</type>
+      <type>OptionSet</type>
+      <type>Lookup.Simple</type>
+    </type-group>
+
+    <property name="boundField" display-name-key="Host column" description-key="Any column, value is ignored" of-type-group="anyField" usage="bound" required="true" />
+
+
+    <!-- ===== BLOCK 1: typed values. keep for SOURCE_MODE 1 or 3, comment out for 2 ===== -->
+    <property name="messageEn" display-name-key="Text (English)" description-key="Static text shown in the banner" of-type="Multiple" usage="input" required="false" />
+    <property name="messageFr" display-name-key="Text (French)" description-key="Static French text, English is shown when empty" of-type="Multiple" usage="input" required="false" />
+    <property name="titleEn" display-name-key="Title (English)" description-key="Static title, optional" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="titleFr" display-name-key="Title (French)" description-key="Static French title, optional" of-type="SingleLine.Text" usage="input" required="false" />
+    <!-- ===== END BLOCK 1 ===== -->
+
+    <!-- ===== BLOCK 2: guidance table. keep for SOURCE_MODE 2 or 3, comment out for 1 ===== -->
+    <!--
+    <property name="messageKey" display-name-key="Message key" description-key="Key of the guidance message to show" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="tableName" display-name-key="Table name" description-key="Logical name of the guidance table, for example gac_guidancemessage" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="keyColumn" display-name-key="Key column" description-key="Logical name of the column that holds the key, for example gac_key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="textEnColumn" display-name-key="Text column (English)" description-key="Logical name of the English text column" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="textFrColumn" display-name-key="Text column (French)" description-key="Logical name of the French text column, optional" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="titleEnColumn" display-name-key="Title column (English)" description-key="Logical name of the English title column, optional" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="titleFrColumn" display-name-key="Title column (French)" description-key="Logical name of the French title column, optional" of-type="SingleLine.Text" usage="input" required="false" />
+    -->
+    <!-- ===== END BLOCK 2 ===== -->
+
+    <!-- ready made header, a typed or table title wins when it is filled in -->
+    <property name="header" display-name-key="Header" description-key="Preset header shown after the icon. Leave blank for none" of-type="Enum" usage="input" required="false">
+      <value name="instructions" display-name-key="Instructions">0</value>
+      <value name="note" display-name-key="Note">1</value>
+      <value name="important" display-name-key="Important">2</value>
+      <value name="tip" display-name-key="Tip">3</value>
+      <value name="warning" display-name-key="Warning">4</value>
+      <value name="error" display-name-key="Error">5</value>
+    </property>
+
+    <property name="boxType" display-name-key="Type" description-key="Info and note are guidance / neutral, warning and error are for problems" of-type="Enum" usage="input" required="false">
+      <!-- no default on purpose, blank type = blue box without icon -->
+      <value name="info" display-name-key="Info (blue)">0</value>
+      <value name="note" display-name-key="Note (grey)">1</value>
+      <value name="warning" display-name-key="Warning (amber)">2</value>
+      <value name="error" display-name-key="Error (red)">3</value>
+    </property>
+
+    <property name="showIcon" display-name-key="Show icon" description-key="Icon on the left, depends on the type" of-type="Enum" usage="input" required="false">
+      <value name="yes" display-name-key="Yes" default="true">0</value>
+      <value name="no" display-name-key="No">1</value>
+    </property>
+
+    <resources>
+      <code path="index.ts" order="1" />
+      <css path="css/InformationBanner.css" order="1" />
+    </resources>
+
+    <feature-usage>
+      <uses-feature name="WebAPI" required="true" />
+    </feature-usage>
+  </control>
+</manifest>
